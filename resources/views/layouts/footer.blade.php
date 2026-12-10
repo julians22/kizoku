@@ -9,8 +9,8 @@
                     <li><a href="{{ route('terms') }}" class="text-sm link__hover">@lang("TERMS & PRIVACY")</a></li>
                     <li><a href="{{ route('faq') }}" class="text-sm link__hover">@lang("FAQ")</a></li>
                     <li><a href="{{ route('contact') }}" class="text-sm link__hover">@lang("CONTACT")</a></li>
-                    <li><a href="#" class="text-sm link__hover">@lang("SHIPPING")</a></li>
-                    <li><a href="{{ route('track-order') }}" class="text-sm link__hover">@lang("TRACK MY ORDER")</a></li>
+                    <li><a href="{{ route('shipping') }}" class="text-sm link__hover">@lang("SHIPPING")</a></li>
+                    <li><a href="{{ route('account') }}" class="text-sm link__hover">@lang("TRACK MY ORDER")</a></li>
                 </ul>
             </div>
         </div>

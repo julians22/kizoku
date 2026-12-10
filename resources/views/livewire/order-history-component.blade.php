@@ -1,4 +1,8 @@
-<div class="space-y-6">
+<div
+    class="space-y-6"
+    x-data
+    x-on:orders-page-loaded="$nextTick(() => requestAnimationFrame(() => { if ($refs.ordersScroll) $refs.ordersScroll.scrollTop = 0 }))"
+>
     <div class="pb-4 border-gray-200 border-b">
         <h2 class="title__2xl">@lang('Order History')</h2>
         <p class="mt-1 text-gray-500 text-sm">@lang('Review your recent purchases.')</p>
@@ -13,7 +17,7 @@
         <div class="p-4 border border-gray-300 border-dashed text-gray-500 text-sm text-center">@lang('Belum ada transaksi.')</div>
     @else
 
-        <div class="max-h-[640px] overflow-y-auto">
+        <div x-ref="ordersScroll" class="max-h-[430px] xl:max-h-[640px] overflow-y-auto">
             <div class="space-y-4">
                 @foreach ($orders as $order)
                     <div class="space-y-3 p-4 border border-gray-200" wire:key="order-{{ $order['order_number'] ?? $loop->index }}">

@@ -25,7 +25,7 @@ class OrderHistoryComponent extends Component
         $this->loadOrders(1);
     }
 
-    public function loadOrders(int $page = 1): void
+    public function loadOrders(int $page = 1): bool
     {
         $token = (string) Cookie::get('customer_token');
 
@@ -33,7 +33,7 @@ class OrderHistoryComponent extends Component
             $this->ordersError = 'Sesi Anda telah berakhir. Silakan keluar dan masuk kembali.';
             $this->ordersLoaded = true;
 
-            return;
+            return false;
         }
 
         $this->ordersLoading = true;
@@ -69,6 +69,8 @@ class OrderHistoryComponent extends Component
                 return $order;
             })->all();
             $this->ordersMeta = $result['meta'] ?? ['current_page' => 1, 'last_page' => 1, 'total' => 0];
+
+            return true;
         } catch (\Illuminate\Http\Client\ConnectionException $e) {
             report($e);
             $this->ordersError = 'Layanan pesanan sedang tidak dapat dihubungi. Silakan coba lagi nanti.';
@@ -78,19 +80,25 @@ class OrderHistoryComponent extends Component
             $this->ordersLoading = false;
             $this->ordersLoaded = true;
         }
+
+        return false;
     }
 
     public function nextOrdersPage(): void
     {
         if ($this->ordersMeta['current_page'] < $this->ordersMeta['last_page']) {
-            $this->loadOrders($this->ordersMeta['current_page'] + 1);
+            if ($this->loadOrders($this->ordersMeta['current_page'] + 1)) {
+                $this->dispatch('orders-page-loaded');
+            }
         }
     }
 
     public function previousOrdersPage(): void
     {
         if ($this->ordersMeta['current_page'] > 1) {
-            $this->loadOrders($this->ordersMeta['current_page'] - 1);
+            if ($this->loadOrders($this->ordersMeta['current_page'] - 1)) {
+                $this->dispatch('orders-page-loaded');
+            }
         }
     }
 

@@ -66,16 +66,16 @@ class GeneralPageController extends Controller
         return view('terms-and-privacy', compact('termsContent'));
     }
 
-    function track_order() {
+    function shipping() {
         $locale = app()->getLocale();
-        $path = resource_path("contents/track-order/{$locale}/shipping-delivery.md");
+        $path = resource_path("contents/shipping/{$locale}/shipping-delivery.md");
 
         if (! file_exists($path)) {
-            $path = resource_path("contents/track-order/en/shipping-delivery.md");
+            $path = resource_path("contents/shipping/en/shipping-delivery.md");
         }
 
-        $trackContent = file_exists($path) ? file_get_contents($path) : null;
+        $shippingContent = file_exists($path) ? file_get_contents($path) : null;
 
-        return view('track-my-order', compact('trackContent'));
+        return view('shipping', compact('shippingContent'));
     }
 }
